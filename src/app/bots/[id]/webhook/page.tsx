@@ -213,31 +213,7 @@ export default function BotWebhookPage() {
             </button>
           </div>
 
-          <div className="mt-6 pt-6 border-t border-gray-100">
-            <h4 className="text-sm font-semibold text-gray-900 mb-2">ทางเลือก: เปิดใช้งานผ่าน Direct Telegram API</h4>
-            <p className="text-xs text-gray-500 mb-3">
-              คุณสามารถคัดลอกลิงก์ด้านล่างไปวางในเบราว์เซอร์ หรือกดปุ่ม <strong>"เปิดลิงก์เพื่อ Active"</strong> เพื่อสั่งงานเซิร์ฟเวอร์ Telegram โดยตรง (เหมาะสำหรับใช้ตรวจสอบการทำงานด้วยตัวเอง)
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-3">
-              <input
-                type="text"
-                readOnly
-                value={`https://api.telegram.org/bot${botData?.token}/setWebhook?url=${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/telegram-webhook?bot_id=${botIdParam}`}
-                className="flex-1 px-4 py-2.5 border border-gray-300 rounded-lg text-xs bg-gray-50 text-gray-600 outline-none font-mono"
-              />
-              <a 
-                href={`https://api.telegram.org/bot${botData?.token}/setWebhook?url=${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/telegram-webhook?bot_id=${botIdParam}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setTimeout(refreshWebhookInfo, 2000)}
-                className="px-6 py-2.5 bg-blue-600 text-white font-medium rounded-lg text-sm hover:bg-blue-700 transition text-center whitespace-nowrap flex items-center justify-center gap-2"
-              >
-                <span>เปิดลิงก์เพื่อ Active</span>
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-              </a>
-            </div>
-          </div>
+
         </div>
 
       </div>
