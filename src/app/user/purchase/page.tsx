@@ -7,30 +7,30 @@ export default function PurchasePage() {
   const [activeTab, setActiveTab] = useState('all');
 
   const tabs = [
-    { id: 'all', label: 'All' },
-    { id: 'to_pay', label: 'ที่ต้องชำระ' },
-    { id: 'to_ship', label: 'ที่ต้องจัดส่ง' },
-    { id: 'to_receive', label: 'ที่ต้องได้รับ' },
+    { id: 'all', label: 'ทั้งหมด' },
+    { id: 'to_pay', label: 'รอการชำระเงิน' },
+    { id: 'processing', label: 'กำลังดำเนินการ' },
     { id: 'completed', label: 'สำเร็จแล้ว' },
     { id: 'cancelled', label: 'ยกเลิก' },
-    { id: 'return_refund', label: 'คืนเงิน/คืนสินค้า' },
   ];
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 font-prompt">
       {/* Tabs */}
-      <div className="bg-white rounded shadow-sm overflow-x-auto no-scrollbar">
-        <div className="flex min-w-max">
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-x-auto no-scrollbar">
+        <div className="flex min-w-max p-1">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 min-w-[100px] text-center py-4 text-sm font-medium transition-colors relative
-                ${activeTab === tab.id ? 'text-[#ee4d2d]' : 'text-gray-700 hover:text-[#ee4d2d]'}`}
+              className={`flex-1 min-w-[100px] text-center py-3 px-4 text-sm font-medium rounded-xl transition-all relative
+                ${activeTab === tab.id 
+                  ? 'text-green-600 bg-green-50/50' 
+                  : 'text-gray-600 hover:text-green-600 hover:bg-gray-50/50'}`}
             >
               {tab.label}
               {activeTab === tab.id && (
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#ee4d2d]"></div>
+                <div className="absolute bottom-0 left-4 right-4 h-0.5 bg-green-600 rounded-full"></div>
               )}
             </button>
           ))}
@@ -38,25 +38,28 @@ export default function PurchasePage() {
       </div>
 
       {/* Search */}
-      <div className="bg-white rounded shadow-sm p-4">
-        <div className="bg-gray-100 rounded flex items-center px-4 py-2 text-gray-500">
-          <Search className="w-4 h-4 mr-3 shrink-0" />
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4">
+        <div className="bg-gray-50 border border-gray-100 rounded-xl flex items-center px-4 py-2 text-gray-400 focus-within:border-green-300 focus-within:bg-white transition-all">
+          <Search className="w-4 h-4 mr-3 shrink-0 text-gray-400" />
           <input 
             type="text" 
-            placeholder="คุณสามารถค้นหาโดยใช้ชื่อผู้ขาย หมายเลขคำสั่งซื้อ หรือชื่อสินค้า" 
+            placeholder="ค้นหาหมายเลขคำสั่งซื้อ หรือชื่อแพ็กเกจของคุณ..." 
             className="bg-transparent border-none outline-none flex-1 text-sm text-gray-700 w-full"
           />
         </div>
       </div>
 
       {/* Content / Empty State */}
-      <div className="bg-white rounded shadow-sm p-8 min-h-[400px] flex flex-col items-center justify-center">
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 min-h-[400px] flex flex-col items-center justify-center">
         <div className="w-24 h-24 mb-4 flex items-center justify-center relative">
-          <div className="absolute inset-0 bg-gray-100 rounded-full"></div>
-          <ClipboardList className="w-12 h-12 text-[#ee4d2d] z-10" />
+          <div className="absolute inset-0 bg-green-50 rounded-full animate-pulse opacity-50"></div>
+          <div className="absolute inset-2 bg-green-100/50 rounded-full"></div>
+          <ClipboardList className="w-12 h-12 text-green-600 z-10" />
         </div>
-        <p className="text-gray-600 font-medium">ยังไม่มีการสั่งซื้อ</p>
+        <p className="text-gray-800 font-semibold text-lg mb-1">ยังไม่มีประวัติการสั่งซื้อ</p>
+        <p className="text-gray-400 text-sm">เมื่อคุณสั่งซื้อแพ็กเกจของ Telegram CRM รายการจะแสดงขึ้นที่นี่</p>
       </div>
     </div>
   );
 }
+

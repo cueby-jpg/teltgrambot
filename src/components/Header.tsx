@@ -1,83 +1,99 @@
+'use client'
+
 import Link from "next/link";
-import { Search, ShoppingCart, Bell, HelpCircle, Globe, ChevronDown } from "lucide-react";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import { useRouter } from "next/navigation";
+import { Bell, HelpCircle, LogOut, LayoutDashboard, Bot, Settings } from "lucide-react";
 
 export default function Header() {
-  return (
-    <header className="bg-[#ee4d2d] text-white">
-      {/* Top Navbar */}
-      <div className="max-w-7xl mx-auto px-4 text-[13px] flex justify-between items-center py-1">
-        <div className="flex gap-4">
-          <Link href="#" className="hover:text-white/80">Seller Centre</Link>
-          <div className="border-r border-white/30 h-4"></div>
-          <Link href="#" className="hover:text-white/80">เปิดร้านค้า</Link>
-          <div className="border-r border-white/30 h-4"></div>
-          <Link href="#" className="hover:text-white/80">ดาวน์โหลด</Link>
-          <div className="border-r border-white/30 h-4"></div>
-          <div className="flex gap-2 items-center">
-            <span>ติดตามเราบน</span>
-            <div className="flex gap-1">
-              <span className="w-4 h-4 bg-white text-[#ee4d2d] rounded-full flex items-center justify-center text-[10px] font-bold">f</span>
-              <span className="w-4 h-4 bg-white text-[#ee4d2d] rounded-full flex items-center justify-center text-[10px] font-bold">ig</span>
-              <span className="w-4 h-4 bg-white text-[#ee4d2d] rounded-full flex items-center justify-center text-[10px] font-bold">L</span>
-            </div>
-          </div>
-        </div>
-        <div className="flex gap-4 items-center">
-          <Link href="#" className="flex items-center gap-1 hover:text-white/80">
-            <Bell className="w-4 h-4" />
-            <span>การแจ้งเตือน</span>
-          </Link>
-          <Link href="#" className="flex items-center gap-1 hover:text-white/80">
-            <HelpCircle className="w-4 h-4" />
-            <span>ช่วยเหลือ</span>
-          </Link>
-          <button className="flex items-center gap-1 hover:text-white/80">
-            <Globe className="w-4 h-4" />
-            <span>ไทย</span>
-            <ChevronDown className="w-3 h-3" />
-          </button>
-          <div className="flex items-center gap-2 hover:text-white/80 cursor-pointer">
-            <div className="w-5 h-5 bg-white/20 rounded-full flex items-center justify-center">
-              <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-            </div>
-            <span>nlrk_f28gk</span>
-          </div>
-        </div>
-      </div>
+  const [user, setUser] = useState<any>(null);
+  const router = useRouter();
+  const supabase = createClient();
 
-      {/* Main Header */}
-      <div className="max-w-7xl mx-auto px-4 py-4 flex items-center gap-8">
-        <Link href="/" className="flex items-center gap-2">
-          <svg className="w-10 h-10 text-white" viewBox="0 0 100 100" fill="currentColor">
-            <path d="M50 0C22.4 0 0 22.4 0 50s22.4 50 50 50 50-22.4 50-50S77.6 0 50 0zm20.8 70.3c-2.3 2.1-5.6 3.4-9.3 3.8-1 .1-2.1.2-3.1.2-6.5 0-12.2-2.3-15.6-6.2-2.9-3.2-4.5-7.7-4.5-12.7 0-4.9 1.5-9.4 4.5-12.5 3.5-3.8 9.1-6 15.6-6 1 0 2.1.1 3.1.2 3.7.4 7 1.7 9.3 3.8 1.4 1.2 2.1 2.9 2.1 4.7 0 1.9-.7 3.6-2.1 4.8l-1.3 1.1c-1.3 1.2-3.4 1.4-4.8.4-1.2-.9-2.5-1.5-4.1-1.9-.6-.1-1.3-.2-2.1-.2-2.7 0-5 .9-6.4 2.5-1.1 1.3-1.8 3.1-1.8 5.1 0 2 .7 3.8 1.8 5.1 1.4 1.6 3.7 2.5 6.4 2.5.8 0 1.5-.1 2.1-.2 1.6-.4 2.9-1 4.1-1.9 1.4-.9 3.5-.7 4.8.4l1.3 1.1c1.4 1.2 2.1 2.9 2.1 4.8 0 1.8-.7 3.5-2.1 4.7z"/>
-          </svg>
-          <span className="text-3xl font-bold tracking-tighter">Shopee</span>
-        </Link>
-        <div className="flex-1 flex flex-col gap-1">
-          <div className="flex w-full bg-white rounded-sm overflow-hidden h-10 shadow-sm">
-            <input 
-              type="text" 
-              placeholder="ค้นหาสินค้าและร้านค้า" 
-              className="flex-1 px-3 text-sm text-gray-800 outline-none"
-            />
-            <button className="bg-[#ee4d2d] w-14 flex items-center justify-center m-1 rounded-sm">
-              <Search className="w-4 h-4 text-white" />
-            </button>
+  useEffect(() => {
+    const getUser = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      setUser(user);
+    };
+    getUser();
+  }, []);
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    router.push('/login');
+    router.refresh();
+  };
+
+  return (
+    <header className="bg-white border-b border-gray-100 shadow-sm font-prompt">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-16 items-center">
+          {/* Logo & Brand */}
+          <div className="flex items-center gap-6">
+            <Link href="/dashboard" className="flex items-center gap-2 group">
+              <div className="w-9 h-9 bg-green-50 rounded-xl flex items-center justify-center group-hover:bg-green-100 transition-colors">
+                <svg className="w-5 h-5 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </div>
+              <span className="text-xl font-bold text-gray-900 group-hover:text-green-600 transition-colors">Telegram CRM</span>
+            </Link>
+            
+            {/* Desktop Navigation */}
+            <nav className="hidden md:flex items-center gap-1">
+              <Link href="/dashboard" className="flex items-center gap-1.5 px-3 py-2 text-sm text-gray-600 hover:text-green-600 rounded-lg hover:bg-green-50 transition-all font-medium">
+                <LayoutDashboard className="w-4 h-4" />
+                แดชบอร์ด
+              </Link>
+              <Link href="/bots" className="flex items-center gap-1.5 px-3 py-2 text-sm text-gray-600 hover:text-green-600 rounded-lg hover:bg-green-50 transition-all font-medium">
+                <Bot className="w-4 h-4" />
+                บอทของฉัน
+              </Link>
+              <Link href="/settings" className="flex items-center gap-1.5 px-3 py-2 text-sm text-gray-600 hover:text-green-600 rounded-lg hover:bg-green-50 transition-all font-medium">
+                <Settings className="w-4 h-4" />
+                ตั้งค่า
+              </Link>
+            </nav>
           </div>
-          <div className="flex gap-3 text-[11px] text-white/90 whitespace-nowrap overflow-x-auto no-scrollbar">
-            <Link href="#" className="hover:text-white">หูฟังบลูทูธ 1 บาท</Link>
-            <Link href="#" className="hover:text-white">ไอแพดเจน 7</Link>
-            <Link href="#" className="hover:text-white">ตู้เสื้อผ้าพร้อมผ้าปก</Link>
-            <Link href="#" className="hover:text-white">เสื้อแขนยาวของแท้ Mc</Link>
-            <Link href="#" className="hover:text-white">พาวเวอร์แบงค์ 20000mah ชาร์จเร็ว</Link>
-            <Link href="#" className="hover:text-white">หูฟังไร้สาย</Link>
-            <Link href="#" className="hover:text-white">กางเกงขายาว</Link>
-            <Link href="#" className="hover:text-white">หมวกแก๊ป</Link>
+
+          {/* User controls */}
+          <div className="flex items-center gap-4">
+            <button className="p-2 text-gray-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors" title="การแจ้งเตือน">
+              <Bell className="w-5 h-5" />
+            </button>
+            <button className="p-2 text-gray-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors" title="ช่วยเหลือ">
+              <HelpCircle className="w-5 h-5" />
+            </button>
+            
+            <div className="h-6 w-[1px] bg-gray-200"></div>
+
+            {user ? (
+              <div className="flex items-center gap-3">
+                <Link href="/user/account/profile" className="flex items-center gap-2 p-1.5 hover:bg-green-50 rounded-xl transition-all group">
+                  <div className="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center text-green-700 font-semibold text-sm">
+                    {user.email ? user.email[0].toUpperCase() : 'U'}
+                  </div>
+                  <span className="text-sm font-medium text-gray-700 group-hover:text-green-600 transition-colors hidden sm:inline-block max-w-[120px] truncate">
+                    {user.email?.split('@')[0]}
+                  </span>
+                </Link>
+                <button 
+                  onClick={handleLogout}
+                  className="flex items-center justify-center p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                  title="ออกจากระบบ"
+                >
+                  <LogOut className="w-5 h-5" />
+                </button>
+              </div>
+            ) : (
+              <Link href="/login" className="text-sm font-medium text-green-600 hover:text-green-700 hover:underline">
+                เข้าสู่ระบบ
+              </Link>
+            )}
           </div>
         </div>
-        <Link href="#" className="w-10 h-10 flex items-center justify-center mt-[-10px] hover:text-white/80">
-          <ShoppingCart className="w-6 h-6" />
-        </Link>
       </div>
     </header>
   );

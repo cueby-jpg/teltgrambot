@@ -43,24 +43,27 @@ export default function LoginPage() {
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-20">
           <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center gap-2">
-              <svg className="w-10 h-10 text-[#ee4d2d]" viewBox="0 0 100 100" fill="currentColor">
-                <path d="M50 0C22.4 0 0 22.4 0 50s22.4 50 50 50 50-22.4 50-50S77.6 0 50 0zm20.8 70.3c-2.3 2.1-5.6 3.4-9.3 3.8-1 .1-2.1.2-3.1.2-6.5 0-12.2-2.3-15.6-6.2-2.9-3.2-4.5-7.7-4.5-12.7 0-4.9 1.5-9.4 4.5-12.5 3.5-3.8 9.1-6 15.6-6 1 0 2.1.1 3.1.2 3.7.4 7 1.7 9.3 3.8 1.4 1.2 2.1 2.9 2.1 4.7 0 1.9-.7 3.6-2.1 4.8l-1.3 1.1c-1.3 1.2-3.4 1.4-4.8.4-1.2-.9-2.5-1.5-4.1-1.9-.6-.1-1.3-.2-2.1-.2-2.7 0-5 .9-6.4 2.5-1.1 1.3-1.8 3.1-1.8 5.1 0 2 .7 3.8 1.8 5.1 1.4 1.6 3.7 2.5 6.4 2.5.8 0 1.5-.1 2.1-.2 1.6-.4 2.9-1 4.1-1.9 1.4-.9 3.5-.7 4.8.4l1.3 1.1c1.4 1.2 2.1 2.9 2.1 4.8 0 1.8-.7 3.5-2.1 4.7z"/>
+              <svg className="w-10 h-10 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
               </svg>
-              <span className="text-2xl font-bold text-[#ee4d2d]">Shopee</span>
+              <span className="text-2xl font-bold text-green-600">Telegram CRM</span>
             </Link>
             <span className="text-xl text-gray-800 ml-2">เข้าสู่ระบบ</span>
           </div>
-          <Link href="#" className="text-sm text-[#ee4d2d] hover:text-[#d73b1f]">ต้องการความช่วยเหลือ?</Link>
+          <Link href="#" className="text-sm text-green-600 hover:text-green-700">ต้องการความช่วยเหลือ?</Link>
         </div>
       </header>
 
       {/* Main Content */}
-      <div className="flex-1 bg-[#ee4d2d] flex items-center justify-center lg:justify-between px-4 sm:px-8 lg:px-24 py-10 relative overflow-hidden">
+      <div className="flex-1 bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center lg:justify-between px-4 sm:px-8 lg:px-24 py-10 relative overflow-hidden">
         {/* Background shapes / image placeholder for desktop */}
         <div className="hidden lg:block w-1/2">
-          {/* Abstract illustration to represent Shopee bg */}
-          <div className="w-full max-w-[500px] h-[400px] flex items-center justify-center text-white">
-            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" className="w-full h-full opacity-20">
+          {/* Abstract illustration to represent Telegram CRM bg */}
+          <div className="w-full max-w-[500px] h-[400px] flex flex-col justify-center text-white space-y-6">
+            <h2 className="text-4xl font-bold leading-tight">ระบบจัดการลูกค้าและบอท Telegram สำหรับธุรกิจของคุณ</h2>
+            <p className="text-lg text-green-50 opacity-90">ตอบแชทลูกค้าแบบเรียลไทม์ บรอดแคสต์ข้อความ และจัดการคำสั่งซื้อหรือข้อมูลลูกค้าได้ในแดชบอร์ดเดียว</p>
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" className="w-64 h-64 opacity-20">
               <path fill="#ffffff" d="M42.7,-73.4C55.9,-65.4,67.6,-54.6,76.5,-41.8C85.4,-29,91.5,-14.5,91.3,-0.1C91.1,14.2,84.6,28.4,75.4,40.8C66.2,53.2,54.3,63.8,40.6,71.2C26.9,78.6,11.4,82.8,-3.8,81.4C-18.9,80,-33.9,73,-47.1,64C-60.3,55,-71.7,44,-78.9,30.3C-86.1,16.6,-89.1,0.2,-85.4,-14.7C-81.7,-29.6,-71.4,-43.1,-58.5,-52.1C-45.6,-61.1,-30.1,-65.6,-16.2,-68C-2.3,-70.4,10,-70.7,21.8,-71.7C33.6,-72.7,44.9,-74.4,42.7,-73.4Z" transform="translate(100 100)" />
             </svg>
           </div>
@@ -68,11 +71,11 @@ export default function LoginPage() {
 
         {/* Login Form */}
         <div className="bg-white rounded shadow-lg p-8 w-full max-w-md z-10">
-          <h2 className="text-xl text-gray-800 mb-6">เข้าสู่ระบบ</h2>
+          <h2 className="text-xl text-gray-800 mb-6 font-semibold">เข้าสู่ระบบ</h2>
 
           <form onSubmit={handleLogin} className="space-y-4">
             {error && (
-              <div className="bg-red-50 border border-red-200 text-[#ee4d2d] px-4 py-3 rounded text-sm">
+              <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded text-sm">
                 {error}
               </div>
             )}
@@ -81,7 +84,7 @@ export default function LoginPage() {
               <input
                 type="email"
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-gray-400 text-sm"
+                className="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-green-500 text-sm"
                 placeholder="อีเมล"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -92,7 +95,7 @@ export default function LoginPage() {
               <input
                 type="password"
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-gray-400 text-sm"
+                className="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-green-500 text-sm"
                 placeholder="รหัสผ่าน"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -102,14 +105,13 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-[#ee4d2d] hover:bg-[#e04526] text-white font-medium rounded text-sm transition shadow-sm disabled:opacity-70"
+              className="w-full py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded text-sm transition shadow-sm disabled:opacity-70"
             >
               {loading ? 'กำลังเข้าสู่ระบบ...' : 'เข้าสู่ระบบ'}
             </button>
 
             <div className="flex justify-between text-xs text-[#0055AA] mt-2">
-              <Link href="#">ลืมรหัสผ่าน</Link>
-              <Link href="#">เข้าสู่ระบบด้วย SMS</Link>
+              <Link href="#" className="hover:underline">ลืมรหัสผ่าน</Link>
             </div>
 
             <div className="relative py-4">
@@ -140,9 +142,9 @@ export default function LoginPage() {
             </div>
 
             <p className="text-center text-sm text-gray-500 mt-6 pt-4">
-              ใหม่กับ Shopee?{' '}
-              <Link href="/register" className="text-[#ee4d2d] font-medium hover:text-[#d73b1f]">
-                สมัครใหม่
+              ใหม่กับ Telegram CRM?{' '}
+              <Link href="/register" className="text-green-600 font-medium hover:text-green-700 hover:underline">
+                สมัครสมาชิก
               </Link>
             </p>
           </form>
